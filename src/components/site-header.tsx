@@ -14,6 +14,9 @@ export function SiteHeader() {
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <nav className="flex items-center">
+             <Button asChild variant="ghost">
+              <Link href="/">Home</Link>
+            </Button>
             <Button asChild variant="ghost">
               <Link href="/marketplace">Marketplace</Link>
             </Button>
