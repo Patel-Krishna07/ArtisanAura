@@ -57,14 +57,14 @@ export default async function MarketplacePage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {products.map((product) => (
-              <Card key={product.id} className="flex flex-col">
+              <Card key={product.id} className="flex flex-col group overflow-hidden">
                 <CardHeader className="p-0">
-                  <div className="aspect-[4/3] relative">
+                  <div className="aspect-[4/3] relative overflow-hidden">
                      <Image
                       src={product.imageUrl}
                       alt={product.name}
                       fill
-                      className="object-cover rounded-t-lg"
+                      className="object-cover rounded-t-lg transition-transform duration-300 ease-in-out group-hover:scale-105"
                       data-ai-hint={product.imageHint}
                     />
                   </div>
