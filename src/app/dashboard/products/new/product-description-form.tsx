@@ -18,7 +18,8 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { Bot, Upload } from "lucide-react"
-import { useFormState, useFormStatus } from 'react-dom'
+import { useActionState } from "react"
+import { useFormStatus } from 'react-dom'
 import { cn } from "@/lib/utils"
 
 const initialState = {
@@ -36,7 +37,7 @@ function SubmitButton() {
 }
 
 export function ProductDescriptionForm({ generateDescriptionAction }: { generateDescriptionAction: (state: any, data: FormData) => Promise<any> }) {
-  const [state, formAction] = useFormState(generateDescriptionAction, initialState);
+  const [state, formAction] = useActionState(generateDescriptionAction, initialState);
 
   return (
     <form action={formAction}>
