@@ -28,6 +28,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { getProducts } from "@/lib/database";
+import { RupeeIcon } from "@/components/rupee-icon"
 
 export default async function ProductsPage() {
   const products = await getProducts();
@@ -88,7 +89,10 @@ export default async function ProductsPage() {
                   <Badge variant="outline">{product.category}</Badge>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">
-                  ₹{product.price.toLocaleString('en-IN')}
+                  <div className="flex items-center">
+                    <RupeeIcon className="h-4 w-4 mr-1" />
+                    {product.price.toLocaleString('en-IN')}
+                  </div>
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>

@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Phone, MessageCircle } from "lucide-react";
+import { RupeeIcon } from "@/components/rupee-icon";
 
 export default async function MarketplacePage() {
   const products = await getProducts();
@@ -45,9 +46,9 @@ export default async function MarketplacePage() {
                   <SelectValue placeholder="Filter by price" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="low">₹0 - ₹5000</SelectItem>
-                  <SelectItem value="medium">₹5000 - ₹15000</SelectItem>
-                  <SelectItem value="high">₹15000+</SelectItem>
+                    <SelectItem value="low"><div className="flex items-center"><RupeeIcon className="h-4 w-4 mr-2" />0 - <RupeeIcon className="h-4 w-4 mx-2" />5000</div></SelectItem>
+                    <SelectItem value="medium"><div className="flex items-center"><RupeeIcon className="h-4 w-4 mr-2" />5000 - <RupeeIcon className="h-4 w-4 mx-2" />15000</div></SelectItem>
+                    <SelectItem value="high"><div className="flex items-center"><RupeeIcon className="h-4 w-4 mr-2" />15000+</div></SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -72,7 +73,7 @@ export default async function MarketplacePage() {
                 <CardContent className="p-4 flex-1">
                   <h3 className="font-semibold text-lg">{product.name}</h3>
                   <p className="text-sm text-muted-foreground">{product.category}</p>
-                  <p className="font-bold text-xl mt-2">₹{product.price.toLocaleString('en-IN')}</p>
+                  <p className="font-bold text-xl mt-2 flex items-center"><RupeeIcon className="h-5 w-5 mr-1"/>{product.price.toLocaleString('en-IN')}</p>
                 </CardContent>
                 <CardFooter className="p-4 pt-0 flex justify-between items-center">
                    <p className="text-xs text-muted-foreground">Contact Artisan</p>
