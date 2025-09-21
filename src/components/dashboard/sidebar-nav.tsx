@@ -11,7 +11,7 @@ export function SidebarNav() {
   const navLinks = [
     { href: '/dashboard', label: 'Dashboard', icon: Home },
     { href: '/dashboard/products', label: 'Products', icon: Package },
-    { href: '/marketplace', label: 'Marketplace', icon: Store },
+    { href: '/dashboard/marketplace', label: 'Marketplace', icon: Store },
     { href: '/dashboard/profile', label: 'Artisan Profile', icon: User },
   ];
 
@@ -21,7 +21,7 @@ export function SidebarNav() {
   ];
   
   const baseClass = "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary";
-  const activeClass = "bg-sidebar-accent text-sidebar-accent-foreground text-primary font-semibold";
+  const activeClass = "bg-primary text-primary-foreground";
 
   return (
     <nav className="grid items-start px-2 text-sm font-medium lg:px-4">

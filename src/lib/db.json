@@ -2,12 +2,12 @@
   "artisans": [
     {
       "id": "artisan-1",
-      "name": "Elena Vance",
-      "craftType": "Ceramics",
-      "location": "Asheville, NC",
+      "name": "Krishna Patel",
+      "craftType": "pottery",
+      "location": "Vadodara, Andhra Pradesh",
       "experience": 15,
-      "email": "elena.vance@example.com",
-      "phone": "555-0101",
+      "email": "badabachaa18@gmail.com",
+      "phone": "918780586783",
       "bio": "Creating functional and sculptural ceramics inspired by the Appalachian mountains. Each piece is hand-thrown and uniquely glazed.",
       "avatarUrl": "https://picsum.photos/seed/avatar1/100/100",
       "avatarHint": "person portrait",
