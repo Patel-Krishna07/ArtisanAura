@@ -16,7 +16,8 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { user, products } from "@/lib/placeholder-data"
-import { useFormState, useFormStatus } from "react-dom"
+import { useActionState } from "react"
+import { useFormStatus } from "react-dom"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
 const initialState: { output: GetMarketInsightsOutput | null } = {
@@ -49,12 +50,12 @@ export default function MarketInsightsPage() {
     }
   }
 
-  const [state, formAction] = useFormState(getInsightsAction, initialState);
+  const [state, formAction] = useActionState(getInsightsAction, initialState);
 
   return (
     <div className="grid flex-1 items-start gap-4 lg:gap-6">
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-1">
+        <div className="lg-col-span-1">
           <form action={formAction}>
             <Card>
               <CardHeader>
