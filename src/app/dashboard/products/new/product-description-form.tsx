@@ -20,16 +20,15 @@ import { Button } from "@/components/ui/button"
 import { Bot, Upload } from "lucide-react"
 import { useActionState } from "react"
 import { useFormStatus } from 'react-dom'
-import { cn } from "@/lib/utils"
 
 const initialState = {
   aiDescription: '',
 }
 
-function SubmitButton() {
+function GenerateButton({ formAction }: { formAction: (payload: FormData) => void }) {
   const { pending } = useFormStatus()
   return (
-    <Button size="sm" type="submit" aria-disabled={pending} disabled={pending} className="gap-1">
+    <Button size="sm" type="submit" formAction={formAction} aria-disabled={pending} disabled={pending} className="gap-1">
       <Bot className="h-3.5 w-3.5" />
       {pending ? "Generating..." : "Generate with AI"}
     </Button>
@@ -40,8 +39,7 @@ export function ProductDescriptionForm({ generateDescriptionAction }: { generate
   const [state, formAction] = useActionState(generateDescriptionAction, initialState);
 
   return (
-    <form action={formAction}>
-      <div className="grid gap-4 lg:grid-cols-8">
+      <div className="grid gap-4 lg:grid-cols-8 mt-4">
         <div className="grid auto-rows-max items-start gap-4 lg:col-span-5 lg:gap-8">
           <Card>
             <CardHeader>
@@ -83,7 +81,7 @@ export function ProductDescriptionForm({ generateDescriptionAction }: { generate
                   />
                 </div>
                  <div className="flex items-center">
-                    <SubmitButton />
+                    <GenerateButton formAction={formAction} />
                 </div>
               </div>
             </CardContent>
@@ -162,6 +160,5 @@ export function ProductDescriptionForm({ generateDescriptionAction }: { generate
           </Card>
         </div>
       </div>
-    </form>
   )
 }
