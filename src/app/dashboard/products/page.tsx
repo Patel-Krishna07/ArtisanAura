@@ -29,9 +29,12 @@ import {
 } from "@/components/ui/table"
 import { getProducts } from "@/lib/database";
 import { RupeeIcon } from "@/components/rupee-icon"
+import { user } from "@/lib/placeholder-data"
 
 export default async function ProductsPage() {
-  const products = await getProducts();
+  const allProducts = await getProducts();
+  const userProducts = allProducts.filter(p => p.artisanId === user.id);
+
   return (
     <Card>
       <CardHeader>
@@ -70,7 +73,7 @@ export default async function ProductsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {products.map(product => (
+            {userProducts.map(product => (
               <TableRow key={product.id}>
                 <TableCell className="hidden sm:table-cell">
                   <Image
@@ -95,7 +98,7 @@ export default async function ProductsPage() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <DropdownMenu>
+                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <Button
                         aria-haspopup="true"
@@ -120,7 +123,7 @@ export default async function ProductsPage() {
       </CardContent>
       <CardFooter>
         <div className="text-xs text-muted-foreground">
-          Showing <strong>1-{products.length}</strong> of <strong>{products.length}</strong> products
+          Showing <strong>1-{userProducts.length}</strong> of <strong>{userProducts.length}</strong> products
         </div>
       </CardFooter>
     </Card>

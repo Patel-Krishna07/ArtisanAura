@@ -87,6 +87,18 @@
       "imageUrl": "https://picsum.photos/seed/product6/400/300",
       "imageHint": "handmade candles",
       "artisanId": "artisan-1"
+    },
+    {
+      "name": "Hand-painted Ceramic Mug",
+      "category": "pottery",
+      "price": 45,
+      "description": "",
+      "dimensions": "4\" H x 3.5\" W",
+      "creationTime": "5 hours",
+      "imageUrl": "https://picsum.photos/seed/newproduct/400/300",
+      "imageHint": "new product",
+      "artisanId": "artisan-1",
+      "id": "prod-1758468795247"
     }
   ]
 }
