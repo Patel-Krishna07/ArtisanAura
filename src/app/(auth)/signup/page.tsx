@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ChevronLeft } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -7,6 +8,14 @@ import { Label } from "@/components/ui/label"
 export default function SignupPage() {
   return (
     <>
+      <div className="relative">
+        <Button variant="ghost" size="icon" className="absolute -top-16 -left-4" asChild>
+          <Link href="/login">
+            <ChevronLeft className="h-6 w-6" />
+            <span className="sr-only">Back to login</span>
+          </Link>
+        </Button>
+      </div>
       <div className="grid gap-4">
         <div className="grid grid-cols-2 gap-4">
           <div className="grid gap-2">
