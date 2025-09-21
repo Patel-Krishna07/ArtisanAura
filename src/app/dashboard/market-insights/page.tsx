@@ -79,7 +79,7 @@ export default function MarketInsightsPage() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="productDetails">Product Details</Label>
-                  <Textarea name="productDetails" id="productDetails" placeholder="Describe your products, materials, and pricing..." defaultValue={products.map(p => `- ${p.name} (${p.category}, $${p.price}): ${p.description}`).join('\n')} />
+                  <Textarea name="productDetails" id="productDetails" placeholder="Describe your products, materials, and pricing..." defaultValue={products.map(p => `- ${p.name} (${p.category}, ₹${p.price.toLocaleString('en-IN')}): ${p.description}`).join('\n')} />
                 </div>
               </CardContent>
               <CardFooter>

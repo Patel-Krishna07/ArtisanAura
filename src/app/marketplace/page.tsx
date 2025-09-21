@@ -3,13 +3,14 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { products } from "@/lib/placeholder-data";
+import { getProducts } from "@/lib/database";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { Phone, MessageCircle } from "lucide-react";
 
-export default function MarketplacePage() {
+export default async function MarketplacePage() {
+  const products = await getProducts();
   return (
     <div className="flex flex-col min-h-screen">
       <SiteHeader />
@@ -44,9 +45,9 @@ export default function MarketplacePage() {
                   <SelectValue placeholder="Filter by price" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="low">$0 - $50</SelectItem>
-                  <SelectItem value="medium">$50 - $150</SelectItem>
-                  <SelectItem value="high">$150+</SelectItem>
+                  <SelectItem value="low">₹0 - ₹5000</SelectItem>
+                  <SelectItem value="medium">₹5000 - ₹15000</SelectItem>
+                  <SelectItem value="high">₹15000+</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -71,7 +72,7 @@ export default function MarketplacePage() {
                 <CardContent className="p-4 flex-1">
                   <h3 className="font-semibold text-lg">{product.name}</h3>
                   <p className="text-sm text-muted-foreground">{product.category}</p>
-                  <p className="font-bold text-xl mt-2">${product.price.toFixed(2)}</p>
+                  <p className="font-bold text-xl mt-2">₹{product.price.toLocaleString('en-IN')}</p>
                 </CardContent>
                 <CardFooter className="p-4 pt-0 flex justify-between items-center">
                    <p className="text-xs text-muted-foreground">Contact Artisan</p>

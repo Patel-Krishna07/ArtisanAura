@@ -1,11 +1,4 @@
-import Link from "next/link"
-import {
-  CircleUser,
-  Menu,
-  Package2,
-  Search,
-} from "lucide-react"
-
+'use server';
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -14,13 +7,36 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { revalidatePath } from "next/cache";
 
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { user } from "@/lib/placeholder-data"
+import { getArtisan, updateArtisan } from "@/lib/database";
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+  const user = await getArtisan('artisan-1');
+
+  if (!user) {
+    return <div>User not found.</div>
+  }
+
+  async function updateProfileAction(formData: FormData) {
+    'use server';
+    const updatedUser = {
+      ...user!,
+      name: formData.get('name') as string,
+      email: formData.get('email') as string,
+      craftType: formData.get('craft-type') as string,
+      phone: formData.get('phone') as string,
+      location: formData.get('location') as string,
+      experience: Number(formData.get('experience')),
+      bio: formData.get('bio') as string,
+    }
+    await updateArtisan(updatedUser);
+    revalidatePath('/dashboard/profile');
+  }
+
   return (
     <div className="mx-auto max-w-4xl">
       <Card>
@@ -31,40 +47,40 @@ export default function ProfilePage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="grid gap-6">
+          <form className="grid gap-6" action={updateProfileAction}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="grid gap-3">
                     <Label htmlFor="name">Full Name</Label>
-                    <Input id="name" type="text" defaultValue={user.name} />
+                    <Input id="name" name="name" type="text" defaultValue={user.name} />
                 </div>
                 <div className="grid gap-3">
                     <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" defaultValue={user.email} />
+                    <Input id="email" name="email" type="email" defaultValue={user.email} />
                 </div>
                  <div className="grid gap-3">
                     <Label htmlFor="craft-type">Craft Type</Label>
-                    <Input id="craft-type" type="text" defaultValue={user.craftType} />
+                    <Input id="craft-type" name="craft-type" type="text" defaultValue={user.craftType} />
                 </div>
                  <div className="grid gap-3">
                     <Label htmlFor="phone">Phone Number</Label>
-                    <Input id="phone" type="tel" defaultValue={user.phone} />
+                    <Input id="phone" name="phone" type="tel" defaultValue={user.phone} />
                 </div>
                  <div className="grid gap-3">
                     <Label htmlFor="location">Location (City, State)</Label>
-                    <Input id="location" type="text" defaultValue={user.location} />
+                    <Input id="location" name="location" type="text" defaultValue={user.location} />
                 </div>
                  <div className="grid gap-3">
                     <Label htmlFor="experience">Years of Experience</Label>
-                    <Input id="experience" type="number" defaultValue={user.experience} />
+                    <Input id="experience" name="experience" type="number" defaultValue={user.experience} />
                 </div>
             </div>
              <div className="grid gap-3">
                 <Label htmlFor="bio">Artisan Bio</Label>
-                <Textarea id="bio" defaultValue={user.bio} className="min-h-32" />
+                <Textarea id="bio" name="bio" defaultValue={user.bio} className="min-h-32" />
             </div>
             <div className="flex justify-end gap-2">
-                 <Button variant="outline">Cancel</Button>
-                <Button>Save Changes</Button>
+                 <Button variant="outline" type="reset">Cancel</Button>
+                <Button type="submit">Save Changes</Button>
             </div>
           </form>
         </CardContent>

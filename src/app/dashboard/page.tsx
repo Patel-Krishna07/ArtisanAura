@@ -1,11 +1,8 @@
 import Link from "next/link"
 import {
-  Activity,
   ArrowUpRight,
   Bot,
-  CircleUser,
   CreditCard,
-  DollarSign,
   Menu,
   Package2,
   Palette,
@@ -45,10 +42,12 @@ export default function Dashboard() {
             <CardTitle className="text-sm font-medium">
               Total Revenue
             </CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="h-4 w-4 text-muted-foreground" viewBox="0 0 16 16">
+              <path d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.685-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z"/>
+            </svg>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$4,231.89</div>
+            <div className="text-2xl font-bold">₹3,45,231.89</div>
             <p className="text-xs text-muted-foreground">
               +20.1% from last month
             </p>
@@ -129,7 +128,7 @@ export default function Dashboard() {
                   <TableCell className="hidden md:table-cell">
                     2023-06-23
                   </TableCell>
-                  <TableCell className="text-right">$85.00</TableCell>
+                  <TableCell className="text-right">₹6,500.00</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>
@@ -144,7 +143,7 @@ export default function Dashboard() {
                   <TableCell className="hidden md:table-cell">
                     2023-06-24
                   </TableCell>
-                  <TableCell className="text-right">$120.00</TableCell>
+                  <TableCell className="text-right">₹9,000.00</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell>
@@ -159,7 +158,7 @@ export default function Dashboard() {
                   <TableCell className="hidden md:table-cell">
                     2023-06-25
                   </TableCell>
-                  <TableCell className="text-right">$150.00</TableCell>
+                  <TableCell className="text-right">₹11,000.00</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

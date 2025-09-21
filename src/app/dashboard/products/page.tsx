@@ -27,9 +27,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { products } from "@/lib/placeholder-data"
+import { getProducts } from "@/lib/database";
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const products = await getProducts();
   return (
     <Card>
       <CardHeader>
@@ -87,7 +88,7 @@ export default function ProductsPage() {
                   <Badge variant="outline">{product.category}</Badge>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">
-                  ${product.price.toFixed(2)}
+                  ₹{product.price.toLocaleString('en-IN')}
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
@@ -115,7 +116,7 @@ export default function ProductsPage() {
       </CardContent>
       <CardFooter>
         <div className="text-xs text-muted-foreground">
-          Showing <strong>1-6</strong> of <strong>6</strong> products
+          Showing <strong>1-{products.length}</strong> of <strong>{products.length}</strong> products
         </div>
       </CardFooter>
     </Card>
