@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Artisan working on a craft.",
+      "imageUrl": "https://picsum.photos/seed/hero/600/400",
+      "imageHint": "artisan craft"
+    },
+    {
+      "id": "workshop1",
+      "description": "A bright and organized artisan workshop.",
+      "imageUrl": "https://picsum.photos/seed/workshop1/800/600",
+      "imageHint": "artisan workshop"
+    },
+    {
+      "id": "avatar1",
+      "description": "Profile picture of an artisan.",
+      "imageUrl": "https://picsum.photos/seed/avatar1/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "product1",
+      "description": "A handcrafted ceramic vase.",
+      "imageUrl": "https://picsum.photos/seed/product1/400/300",
+      "imageHint": "ceramic vase"
+    },
+    {
+      "id": "product2",
+      "description": "A handmade silver necklace.",
+      "imageUrl": "https://picsum.photos/seed/product2/400/300",
+      "imageHint": "silver necklace"
+    },
+    {
+      "id": "product3",
+      "description": "An oil painting of a landscape.",
+      "imageUrl": "https://picsum.photos/seed/product3/400/300",
+      "imageHint": "oil painting"
+    },
+    {
+      "id": "product4",
+      "description": "A handwoven textile.",
+      "imageUrl": "https://picsum.photos/seed/product4/400/300",
+      "imageHint": "woven textile"
+    },
+    {
+      "id": "product5",
+      "description": "A carved wooden bowl.",
+      "imageUrl": "https://picsum.photos/seed/product5/400/300",
+      "imageHint": "wooden bowl"
+    },
+    {
+      "id": "product6",
+      "description": "A set of handmade candles.",
+      "imageUrl": "https://picsum.photos/seed/product6/400/300",
+      "imageHint": "handmade candles"
+    },
+    {
+      "id": "login-art",
+      "description": "Artistic background for login page.",
+      "imageUrl": "https://picsum.photos/seed/loginart/800/1200",
+      "imageHint": "artisan tools"
+    }
+  ]
 }
