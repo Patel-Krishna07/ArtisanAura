@@ -13,6 +13,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { getArtisan, updateArtisan } from "@/lib/database";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { indianStates } from "@/lib/states";
 
 export default async function ProfilePage() {
   const user = await getArtisan('artisan-1');
@@ -29,13 +31,15 @@ export default async function ProfilePage() {
       email: formData.get('email') as string,
       craftType: formData.get('craft-type') as string,
       phone: formData.get('phone') as string,
-      location: formData.get('location') as string,
+      location: `${formData.get('city')}, ${formData.get('state')}`,
       experience: Number(formData.get('experience')),
       bio: formData.get('bio') as string,
     }
     await updateArtisan(updatedUser);
     revalidatePath('/dashboard/profile');
   }
+
+  const [city, state] = user.location.split(', ');
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -66,8 +70,23 @@ export default async function ProfilePage() {
                     <Input id="phone" name="phone" type="tel" defaultValue={user.phone} />
                 </div>
                  <div className="grid gap-3">
-                    <Label htmlFor="location">Location (City, State)</Label>
-                    <Input id="location" name="location" type="text" defaultValue={user.location} />
+                    <Label htmlFor="city">City</Label>
+                    <Input id="city" name="city" type="text" defaultValue={city} />
+                </div>
+                <div className="grid gap-3">
+                  <Label htmlFor="state">State</Label>
+                  <Select name="state" defaultValue={state}>
+                    <SelectTrigger id="state">
+                      <SelectValue placeholder="Select state" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {indianStates.map((stateName) => (
+                        <SelectItem key={stateName} value={stateName}>
+                          {stateName}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                  <div className="grid gap-3">
                     <Label htmlFor="experience">Years of Experience</Label>
