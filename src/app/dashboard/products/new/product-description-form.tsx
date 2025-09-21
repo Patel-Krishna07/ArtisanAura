@@ -17,18 +17,19 @@ import {
 } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
-import { Bot, Upload } from "lucide-react"
-import { useActionState } from "react"
+import { Bot, Upload, X } from "lucide-react"
+import { useActionState, useState, useRef } from "react"
 import { useFormStatus } from 'react-dom'
+import Image from "next/image"
 
 const initialState = {
   aiDescription: '',
 }
 
-function GenerateButton({ formAction }: { formAction: (payload: FormData) => void }) {
+function GenerateButton() {
   const { pending } = useFormStatus()
   return (
-    <Button size="sm" type="submit" formAction={formAction} aria-disabled={pending} disabled={pending} className="gap-1">
+    <Button size="sm" type="submit" name="intent" value="generate" aria-disabled={pending} disabled={pending} className="gap-1">
       <Bot className="h-3.5 w-3.5" />
       {pending ? "Generating..." : "Generate with AI"}
     </Button>
@@ -37,6 +38,55 @@ function GenerateButton({ formAction }: { formAction: (payload: FormData) => voi
 
 export function ProductDescriptionForm({ generateDescriptionAction }: { generateDescriptionAction: (state: any, data: FormData) => Promise<any> }) {
   const [state, formAction] = useActionState(generateDescriptionAction, initialState);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (file: File | null) => {
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const onFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] || null;
+    handleFileChange(file);
+  };
+
+  const onDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDragging(true);
+  };
+
+  const onDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDragging(false);
+  };
+
+  const onDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    setIsDragging(false);
+    const file = event.dataTransfer.files?.[0] || null;
+    if (fileInputRef.current) {
+        const dataTransfer = new DataTransfer();
+        if (file) {
+            dataTransfer.items.add(file);
+        }
+        fileInputRef.current.files = dataTransfer.files;
+    }
+    handleFileChange(file);
+  };
+
+  const removeImage = () => {
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
 
   return (
       <div className="grid gap-4 lg:grid-cols-8 mt-4">
@@ -81,7 +131,7 @@ export function ProductDescriptionForm({ generateDescriptionAction }: { generate
                   />
                 </div>
                  <div className="flex items-center">
-                    <GenerateButton formAction={formAction} />
+                    <GenerateButton />
                 </div>
               </div>
             </CardContent>
@@ -145,17 +195,49 @@ export function ProductDescriptionForm({ generateDescriptionAction }: { generate
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid gap-2">
-                <div className="grid h-48 w-full cursor-pointer grid-cols-1 items-center justify-center rounded-md border-2 border-dashed border-muted-foreground/25 bg-secondary text-center">
-                   <div className="text-muted-foreground">
+              <Input
+                ref={fileInputRef}
+                type="file"
+                name="product-image"
+                className="hidden"
+                accept="image/*"
+                onChange={onFileSelect}
+              />
+              {imagePreview ? (
+                <div className="relative group">
+                  <Image
+                    src={imagePreview}
+                    alt="Product preview"
+                    width={200}
+                    height={200}
+                    className="w-full h-48 object-cover rounded-md"
+                  />
+                  <Button
+                    variant="destructive"
+                    size="icon"
+                    className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                    onClick={removeImage}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <div
+                  onDragOver={onDragOver}
+                  onDragLeave={onDragLeave}
+                  onDrop={onDrop}
+                  onClick={() => fileInputRef.current?.click()}
+                  className={`grid h-48 w-full cursor-pointer grid-cols-1 items-center justify-center rounded-md border-2 border-dashed  text-center transition-colors ${isDragging ? 'border-primary bg-primary/10' : 'border-muted-foreground/25 bg-secondary'}`}
+                >
+                  <div className="text-muted-foreground">
                     <Upload className="mx-auto h-8 w-8" />
                     <p className="mt-2 text-sm">
                       <span className="font-semibold">Click to upload</span> or drag and drop
                     </p>
                     <p className="text-xs">PNG, JPG, GIF up to 10MB</p>
-                   </div>
+                  </div>
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
         </div>
